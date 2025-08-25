@@ -1,0 +1,17 @@
+﻿@model SistemaReservas.DTOs.ProductoDTO
+@{
+    ViewData["Title"] = "Editar Producto";
+}
+<h1>@ViewData["Title"]</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Editar">
+            <partial name="_Formulario" model="Model" />
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

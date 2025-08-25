@@ -1,0 +1,14 @@
+﻿@model SistemaReservas.Core.Entidades.Producto
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+<h1>@ViewData["Title"]</h1>
+<h3>¿Está seguro de que desea eliminar "@Model.NombreProducto"?</h3>
+<div>
+    <hr />
+    <form asp-action="Eliminar">
+        <input type="hidden" asp-for="IdProducto" />
+        <input type="submit" value="Sí, Eliminar" class="btn btn-danger" />
+        <a asp-action="Index">Cancelar</a>
+    </form>
+</div>

@@ -1,0 +1,39 @@
+﻿@model SistemaReservas.DTOs.ClienteDTO
+
+<form id="formCrearClienteParcial">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div id="error-summary-modal" class="alert alert-danger" style="display:none;"></div>
+
+    <div class="mb-3">
+        <label asp-for="NombreCompleto" class="control-label"></label>
+        <input asp-for="NombreCompleto" class="form-control" />
+        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="IdTipoDocumento" class="control-label"></label>
+        <select asp-for="IdTipoDocumento" class="form-control" asp-items="ViewBag.TiposDocumento">
+            <option value="">Seleccione uno...</option>
+        </select>
+        <span asp-validation-for="IdTipoDocumento" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NumeroDocumento" class="control-label"></label>
+        <input asp-for="NumeroDocumento" class="form-control" />
+        <span asp-validation-for="NumeroDocumento" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="control-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefono" class="control-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" id="btnGuardarClienteModal" class="btn btn-primary">Guardar Cliente</button>
+    </div>
+</form>

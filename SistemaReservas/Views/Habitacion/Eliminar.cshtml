@@ -1,0 +1,24 @@
+﻿@model SistemaReservas.Core.Entidades.Habitacion
+
+@{
+    ViewData["Title"] = "Eliminar Habitación";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3>¿Está seguro de que desea eliminar la habitación número "@Model.Numero"?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">Número</dt>
+        <dd class="col-sm-8">@Model.Numero</dd>
+
+        <dt class="col-sm-4">Tipo</dt>
+        <dd class="col-sm-8">@Model.TipoHabitacion</dd>
+    </dl>
+
+    <form asp-action="Eliminar">
+        <input type="hidden" asp-for="IdHabitacion" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index">Cancelar</a>
+    </form>
+</div>

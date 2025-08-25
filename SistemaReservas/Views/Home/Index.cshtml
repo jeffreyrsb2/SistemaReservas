@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Panel de Control";
+}
+
+<style>
+    .hero-section {
+        background: url('/images/banner.png') no-repeat center center;
+        background-size: cover;
+        padding: 3rem 2rem;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .hero-text {
+        color: white;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        text-align: right;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 1.5rem 2rem;
+        border-radius: 10px;
+        max-width: 50%;
+    }
+
+    .hero-slogan {
+        font-size: 1.25rem;
+        font-weight: 300;
+        opacity: 0.9;
+    }
+
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s;
+    }
+
+        .card-link:hover .card {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+</style>
+
+<div class="hero-section mb-5">
+    <div class="hero-text">
+        <img src="~/images/logo-texto-blanco.png" alt="Logo HotelSys" class="img-fluid mb-2" style="max-width: 300px;" />
+
+        <p class="hero-slogan">Bienvenido a la solución inteligente para la gestión de su hotel.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <a asp-controller="Reserva" asp-action="Index" class="card-link">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-calendar2-check-fill" style="font-size: 3rem; color: #0d6efd;"></i>
+                    <h5 class="card-title mt-3">Gestionar Reservas</h5>
+                    <p class="card-text">Visualice, cree y administre todas las reservas de sus clientes.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 mb-4">
+        <a asp-controller="Cliente" asp-action="Index" class="card-link">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people-fill" style="font-size: 3rem; color: #198754;"></i>
+                    <h5 class="card-title mt-3">Administrar Clientes</h5>
+                    <p class="card-text">Consulte y mantenga actualizada su base de datos de huéspedes.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 mb-4">
+        <a asp-controller="Habitacion" asp-action="Index" class="card-link">
+            <div class="card text-center h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-key-fill" style="font-size: 3rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3">Control de Habitaciones</h5>
+                    <p class="card-text">Gestione el estado, tipo y limpieza de todo su inventario.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

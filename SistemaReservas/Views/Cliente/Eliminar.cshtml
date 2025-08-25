@@ -1,0 +1,25 @@
+﻿@model SistemaReservas.Core.Entidades.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3>¿Está seguro de que desea eliminar a este cliente?</h3>
+<div>
+    <h4>Cliente</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NombreCompleto)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.NombreCompleto)</dd>
+
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NumeroDocumento)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.NumeroDocumento)</dd>
+    </dl>
+
+    <form asp-action="Eliminar">
+        <input type="hidden" asp-for="IdCliente" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index">Cancelar</a>
+    </form>
+</div>

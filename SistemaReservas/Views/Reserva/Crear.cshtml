@@ -1,0 +1,192 @@
+﻿@model SistemaReservas.DTOs.ReservaCrearDTO
+@{
+    ViewData["Title"] = "Crear Nueva Reserva";
+}
+
+<style>
+    .search-results {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: .25rem;
+    }
+</style>
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<form asp-action="Crear" method="post" id="formCrearReserva"
+      data-url-buscar-clientes="@Url.Action("BuscarClientes", "Reserva")"
+      data-url-buscar-habitaciones="@Url.Action("BuscarHabitaciones", "Reserva")"
+      data-url-buscar-productos="@Url.Action("BuscarProductos", "Reserva")">
+
+    <div class="row">
+        <!-- Columna Izquierda: Cliente y Fechas -->
+        <div class="col-md-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header"><h4>1. Datos del Cliente</h4></div>
+                <div class="card-body">
+                    <div class="input-group mb-2">
+                        <input type="text" id="busquedaCliente" class="form-control" placeholder="Buscar por nombre o documento...">
+                        <button type="button" id="btnBuscarCliente" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+                    </div>
+                    <div id="resultadosCliente" class="search-results list-group mb-3"></div>
+                    <hr>
+                    <h5>Cliente Seleccionado</h5>
+                    <div id="infoCliente" class="alert alert-info">Aún no se ha seleccionado un cliente.</div>
+                    <input type="hidden" asp-for="IdCliente" />
+                    <span asp-validation-for="IdCliente" class="text-danger"></span>
+                    <button type="button" class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#modalNuevoCliente">
+                        <i class="bi bi-person-plus-fill"></i> Crear Nuevo Cliente
+                    </button>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header"><h4>2. Fechas de la Estancia</h4></div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FechaCheckIn" class="form-label"></label>
+                            <input asp-for="FechaCheckIn" class="form-control" type="date" />
+                            <span asp-validation-for="FechaCheckIn" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FechaCheckOut" class="form-label"></label>
+                            <input asp-for="FechaCheckOut" class="form-control" type="date" />
+                            <span asp-validation-for="FechaCheckOut" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Selección y Resumen -->
+        <div class="col-md-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header"><h4>3. Agregar Habitaciones y Productos</h4></div>
+                <div class="card-body">
+                    <label class="form-label">Buscar Habitación Disponible</label>
+                    <div class="input-group mb-2">
+                        <input type="text" id="busquedaHabitacion" class="form-control" placeholder="Buscar por número o tipo...">
+                        <button type="button" id="btnBuscarHabitacion" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+                    </div>
+                    <div id="resultadosHabitacion" class="search-results list-group mb-3"></div>
+                    <hr>
+                    <label class="form-label">Buscar Producto o Servicio</label>
+                    <div class="input-group mb-2">
+                        <input type="text" id="busquedaProducto" class="form-control" placeholder="Buscar producto...">
+                        <button type="button" id="btnBuscarProducto" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+                    </div>
+                    <div id="resultadosProducto" class="search-results list-group"></div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white"><h4>Resumen de la Reserva</h4></div>
+                <div class="card-body">
+                    <h5>Habitaciones Seleccionadas (<span id="numNoches">0</span> noches)</h5>
+                    <table class="table table-sm">
+                        <thead><tr><th>Descripción</th><th>Precio x Noche</th><th>Subtotal</th><th></th></tr></thead>
+                        <tbody id="tablaHabitaciones"></tbody>
+                    </table>
+                    <hr>
+                    <h5>Productos/Servicios Adicionales</h5>
+                    <table class="table table-sm">
+                        <thead><tr><th>Descripción</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+                        <tbody id="tablaProductos"></tbody>
+                    </table>
+                    <hr>
+                    <div class="row">
+                        <div class="col-6">
+                            <label asp-for="Descuento" class="form-label"></label>
+                            <div class="input-group"><span class="input-group-text">S/</span><input asp-for="Descuento" class="form-control" /></div>
+                        </div>
+                        <div class="col-6 text-end">
+                            <p class="mb-0">Subtotal: <span id="subtotalReserva">S/ 0.00</span></p>
+                            <p class="mb-0 text-danger">Descuento: <span id="descuentoReserva">- S/ 0.00</span></p>
+                            <h4 class="fw-bold mt-2">Total: <span id="totalReserva">S/ 0.00</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="hiddenInputsContainer"></div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary btn-lg">Confirmar y Crear Reserva</button>
+        <a asp-controller="Reserva" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+<!-- Modal para Crear Nuevo Cliente -->
+<div class="modal fade" id="modalNuevoCliente" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Registrar Nuevo Cliente</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="modalBodyNuevoCliente"></div></div></div></div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/reserva-crear.js" asp-append-version="true"></script>
+
+    <script>
+        // Este código DEBE estar aquí porque usa Url.Action
+        $(document).ready(function () {
+
+            // --- LÓGICA DEL MODAL PARA CREAR CLIENTE ---
+
+            // 1. Cuando se está por mostrar el modal, cargamos el formulario parcial
+            $('#modalNuevoCliente').on('show.bs.modal', function () {
+                var modalBody = $(this).find('#modalBodyNuevoCliente');
+                // Hacemos una llamada GET para traer el HTML del formulario
+                modalBody.load('@Url.Action("CargarFormularioCliente", "Reserva")');
+            });
+
+            // 2. Cuando se hace clic en el botón "Guardar Cliente" DENTRO del modal
+            $("#modalNuevoCliente").on("click", "#btnGuardarClienteModal", function (e) {
+                e.preventDefault(); // Detenemos el envío normal del formulario
+
+                var form = $("#formCrearClienteParcial");
+
+                // Convertimos los datos del formulario a un objeto JSON
+                var clienteData = {
+                    IdTipoDocumento: form.find("#IdTipoDocumento").val(),
+                    NumeroDocumento: form.find("#NumeroDocumento").val(),
+                    NombreCompleto: form.find("#NombreCompleto").val(),
+                    Email: form.find("#Email").val(),
+                    Telefono: form.find("#Telefono").val()
+                };
+
+                $.ajax({
+                    url: '@Url.Action("CrearNuevoCliente", "Reserva")',
+                    method: 'POST',
+                    contentType: 'application/json', // Importante: enviamos JSON
+                    data: JSON.stringify(clienteData), // Convertimos el objeto a un string JSON
+                    success: function (response) {
+                        if (response.exito) {
+                            // Si el servidor responde con éxito:
+                            // 1. Seleccionamos automáticamente el nuevo cliente
+                            $("#IdCliente").val(response.idCliente);
+                            $("#infoCliente").removeClass("alert-secondary alert-danger").addClass("alert-info")
+                                             .html(`<strong>Cliente:</strong> ${response.nombre}`);
+
+                            // 2. Cerramos el modal
+                            $('#modalNuevoCliente').modal('hide');
+                        } else {
+                            // Si el servidor responde con errores de validación:
+                            let divErrores = form.find("#error-summary-modal");
+                            divErrores.empty().show();
+                            $.each(response.errores, function(i, error) {
+                                divErrores.append(`<li>${error}</li>`);
+                            });
+                        }
+                    },
+                    error: function() {
+                        alert("Ocurrió un error inesperado al guardar el cliente.");
+                    }
+                });
+            });
+        });
+    </script>
+}
